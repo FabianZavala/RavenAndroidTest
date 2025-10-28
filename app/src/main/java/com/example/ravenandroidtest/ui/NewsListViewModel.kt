@@ -1,6 +1,5 @@
 package com.example.ravenandroidtest.ui
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ravenandroidtest.domain.model.NewsArticle
@@ -31,10 +30,8 @@ class NewsListViewModel @Inject constructor(
     val uiState: StateFlow<NewsUiState> = _uiState
 
     init {
-        Log.e("FABIAN", "ENTREEE")
         viewModelScope.launch {
             getLocalUseCase().collect { articles ->
-                Log.e("FABIAN2", articles.toString())
                 _uiState.update { it.copy(articles = articles) }
             }
         }
@@ -48,7 +45,6 @@ class NewsListViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isRefreshing = true, error = null) }
             try {
-                Log.e("FABIAN3", "ENTREEE")
                 refreshUseCase()
             } catch (e: Exception) {
                 _uiState.update { it.copy(error = e.message) }
